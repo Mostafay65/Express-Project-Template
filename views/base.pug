@@ -1,0 +1,29 @@
+doctype html
+html
+  head
+    block head
+      meta(charset='UTF-8')
+      meta(name='viewport' content='width=device-width, initial-scale=1.0')
+      link(rel='stylesheet' href='/css/style.css')
+      link(rel='shortcut icon' type='image/png' href='/img/favicon.png')
+      link(rel='stylesheet' href='https://fonts.googleapis.com/css?family=Lato:300,300i,700')
+      title Express Project Template | #{title}
+
+  body
+    include _header
+
+    block content
+      main.main.home
+        section.home__intro
+          h1.heading-secondary Express Project Template
+          p.home__text
+            | This is a reusable Express starter with authentication, user management, and Pug views.
+            | Use it as the foundation for a REST API, then grow the app from here.
+          a.btn.btn--green.btn--small(href='/api-docs') View API Docs
+
+        section.home__readme
+          .readme!= readmeHtml
+
+    include _footer
+
+    script(src='/js/bundle.js')

@@ -1,0 +1,93 @@
+extends base
+
+block content
+  main.main.docs
+    h1.heading-secondary API documentation
+    p.docs__intro
+      | All endpoints are served from 
+      code /api/v1
+      | . Protected routes require a valid access token.
+
+    section.docs__group
+      h2.docs__heading Authentication
+      p.docs__path Base path: 
+        code /api/v1/auth
+
+      .docs__endpoint
+        span.docs__method POST
+        code /signup
+        span.docs__note Create a new account
+      .docs__endpoint
+        span.docs__method POST
+        code /login
+        span.docs__note Sign in with email and password
+      .docs__endpoint
+        span.docs__method POST
+        code /verifyemail/:code
+        span.docs__note Confirm a new account
+      .docs__endpoint
+        span.docs__method POST
+        code /resendcode
+        span.docs__note Resend the email verification code
+      .docs__endpoint
+        span.docs__method GET
+        code /refresh
+        span.docs__note Refresh the access token
+      .docs__endpoint
+        span.docs__method POST
+        code /forgotpassword
+        span.docs__note Request a password reset code
+      .docs__endpoint
+        span.docs__method PATCH
+        code /resetpassword/:code
+        span.docs__note Set a new password
+      .docs__endpoint
+        span.docs__method POST
+        code /google/token
+        span.docs__note Sign in with a Google token
+      .docs__endpoint
+        span.docs__method PATCH
+        code /updateemail
+        span.docs__note Update email (authenticated)
+      .docs__endpoint
+        span.docs__method PATCH
+        code /updatepassword
+        span.docs__note Update password (authenticated)
+      .docs__endpoint
+        span.docs__method POST
+        code /logout
+        span.docs__note Sign out (authenticated)
+
+    section.docs__group
+      h2.docs__heading Users
+      p.docs__path Base path: 
+        code /api/v1/users
+
+      .docs__endpoint
+        span.docs__method GET
+        code /me
+        span.docs__note Get the current user (authenticated)
+      .docs__endpoint
+        span.docs__method PATCH
+        code /me
+        span.docs__note Update the current user (authenticated)
+      .docs__endpoint
+        span.docs__method DELETE
+        code /me
+        span.docs__note Delete the current user (authenticated)
+      .docs__endpoint
+        span.docs__method GET
+        code /
+        span.docs__note List all users (admin)
+      .docs__endpoint
+        span.docs__method GET
+        code /:id
+        span.docs__note Get a user by id (admin)
+      .docs__endpoint
+        span.docs__method PATCH
+        code /:id
+        span.docs__note Update a user by id (admin)
+      .docs__endpoint
+        span.docs__method DELETE
+        code /:id
+        span.docs__note Delete a user by id (admin)
